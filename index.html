@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOD LOVER Restaurant</title>
+<style>
+/* التنسيقات الأساسية */
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f4f4f4;
+color: #333;
+}
+
+.container {
+width: 90%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 20px 0;
+}
+
+/* -
+-1. تنسيق قسم القائمة (Menu Section) -
+-*/
+.menu-section {
+background-color: #fcfcfc;
+padding: 60px 0;
+text-align: center;
+}
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 40px;
+margin-top: 40px;
+}
+
+.menu-item {
+display: flex;
+align-items: center;
+text-align: right;
+}
+
+.menu-item img {
+width: 80px;
+height: 80px;
+border-radius: 50%;
+object-fit: cover;
+margin-left: 20px;
+}
+
+.item-details {
+flex-grow: 1;
+text-align: right;
+}
+
+.item-details h4 {
+margin: 0;
+font-size: 1.3em;
+color: #333;
+}
+
+.item-details p {
+margin: 5px 0 0;
+font-size: 0.9em;
+color: #777;
+}
+
+.item-details .price {
+font-weight: bold;
+color: #d99f02;
+font-size: 1.2em;
+}
+
+.explore-btn {
+background-color: #d99f02;
+color: white;
+padding: 12px 30px;
+border: none;
+cursor: pointer;
+text-transform: uppercase;
+font-weight: bold;
+margin-top: 50px;
+border-radius: 5px;
+text-decoration: none;
+display: inline-block;
+}
+
+/* تنسيق مواعيد الوجبات */
+.schedule-grid {
+display: flex;
+justify-content: center;
+gap: 40px;
+margin-top: 60px;
+padding-top: 40px;
+border-top: 1px solid #eee;
+}
+
+.meal-time {
+text-align: center;
+}
+
+/* تنسيق الأيقونات الجديدة (Emoji) */
+.meal-time .icon {
+font-size: 2.5em; /* لحجم الإيموجي */
+display: block;
+margin-bottom: 10px;
+color: #d99f02; /* اللون الذهبي غير فعال على كل الإيموجي لكنه يطبق على الحرف الأساسي */
+}
+/* تعديل: جعل الإيموجي نفسه يظهر */
+.meal-time .emoji {
+font-size: 2.5em;
+display: block;
+margin-bottom: 10px;
+}
+
+
+.meal-time h5 {
+margin: 0;
+font-size: 1.1em;
+}
+
+.meal-time p {
+margin: 5px 0 0;
+color: #777;
+font-size: 0.9em;
+}
+
+/* -
+-2. تنسيق قسم المعرض (Gallery Section) -
+-*/
+.gallery-section {
+background-color: #1a1a1a;
+color: white;
+padding: 60px 0;
+text-align: center;
+}
+
+.gallery-section h2 {
+font-size: 2.5em;
+margin-bottom: 40px;
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+
+.gallery-item {
+background-color: #333;
+overflow: hidden;
+border-radius: 5px;
+position: relative;
+padding: 0;
+}
+
+.gallery-item img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+display: block;
+}
+
+.logo-item {
+background-color: white;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.logo-item .logo-text {
+color: #cc0000;
+font-size: 1.5em;
+font-weight: bold;
+text-align: center;
+}
+
+/* تعديل: استخدام إيموجي شوكة وسكين بدلاً من رمز Font Awesome */
+.logo-item .logo-text .emoji {
+display: block;
+font-size: 2.5em;
+margin-bottom: 5px;
+}
+
+/* -
+-3. تنسيق قسم الاتصال (Contact Section) -
+-*/
+.contact-section {
+background-color: #fcfcfc;
+padding: 60px 0;
+}
+.contact-content {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+text-align: right;
+}
+
+.info-col h3 {
+font-size: 1.5em;
+margin-bottom: 15px;
+color: #333;
+}
+
+.info-col p, .info-col a {
+font-size: 1em;
+color: #555;
+margin: 5px 0;
+display: block;
+text-decoration: none;
+}
+
+/* تنسيق رموز المتابعة الجديدة (حروف O) */
+.info-col .social-icons .o-icon {
+display: inline-block;
+width: 25px;
+height: 25px;
+border-radius: 50%;
+background-color: #333;
+margin-left: 15px;
+margin-top: 15px;
+}
+
+.form-col input[type="text"],
+.form-col input[type="email"],
+.form-col textarea {
+width: 100%;
+padding: 15px;
+margin-bottom: 15px;
+border: 1px solid #ccc;
+border-radius: 5px;
+box-sizing: border-box;
+}
+
+.form-col textarea {
+height: 120px;
+resize: vertical;
+}
+
+.form-col .send-btn {
+background-color: #d99f02;
+color: white;
+padding: 15px 40px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-weight: bold;
+float: left;
+}
+
+/* تنسيق حقوق النشر */
+.footer-bar {
+background-color: #222;
+color: #ccc;
+text-align: center;
+padding: 15px 0;
+font-size: 0.9em;
+}
+
+</style>
+</head>
+<body>
+<style>
+/* الأنماط العامة (CSS Reset) */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+/* حاوية الخلفية الرئيسية (تحاكي الخلفية الداكنة والصورة) */
+.hero-section {
+height: 100vh;
+width: 100%;
+/* يجب تغيير هذا الرابط لصورة البيتزا الخاصة بك */
+background: url("c:\Users\Administrator\Desktop\home_bg.jpeg");
+
+/* تظليل داكن فوق الصورة لزيادة وضوح النص */
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+}
+
+.hero-section::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+/* طبقة شفافة سوداء */
+background-color: rgba(23, 235, 51, 0.5);
+z-index: 1;
+}
+
+/* شريط التنقل (Navigation Bar) */
+.navbar {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+display: flex;
+justify-content: flex-end; /* دفع الروابط لليمين */
+padding: 20px 40px;
+z-index: 10; /* لضمان ظهوره فوق التظليل */
+}
+
+.nav-links a {
+color: white;
+text-decoration: none;
+margin-left: 25px;
+font-size: 16px;
+font-weight: 500;
+transition: color 0.3s;
+}
+
+.nav-links a:hover {
+color: #ff9800; /* لون برتقالي فاتح عند المرور */
+}
+
+/* محتوى المنتصف (العنوان والزر) */
+.hero-content {
+position: relative;
+z-index: 2; /* يضمن ظهور المحتوى فوق التظليل */
+color: white;
+max-width: 800px;
+}
+
+.hero-content h1 {
+font-size: 60px;
+font-weight: bold;
+margin-bottom: 10px;
+/* تلوين كلمة "food lover" كما في الصورة */
+color: white;
+}
+
+.hero-content .highlight {
+color: #ff9800; /* لون برتقالي للعنصر المميز */
+}
+
+.hero-content p {
+font-size: 18px;
+margin-bottom: 30px;
+opacity: 0.8;
+}
+
+/* زر الحجز (Book a Table) */
+.book-button {
+display: inline-block;
+padding: 12px 30px;
+border: 2px solid #ff9800; /* حدود برتقالية */
+color: white;
+background-color: transparent;
+text-decoration: none;
+font-weight: bold;
+border-radius: 5px;
+transition: background-color 0.3s, color 0.3s;
+}
+
+.book-button:hover {
+background-color: #ff9800;
+color: #333;
+}
+</style>
+</head>
+<body>
+
+<div class="hero-section">
+
+<nav class="navbar">
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Menu</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+</div>
+</nav>
+
+<div class="hero-content">
+<h1>
+Welcome to <span class="highlight">food lover</span> restaurant
+</h1>
+<p>
+here you can find the best food in the world
+</p>
+<a href="#" class="book-button">Book a Table</a>
+</div>
+</div>
+
+
+
+<section class="menu-section">
+<div class="container">
+<div class="menu-grid">
+<div class="menu-item">
+<div class="item-details">
+<h4>LASAL CHEESE <span class="price">$18.00</span></h4>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. laboriosam tempore</p>
+</div>
+<img src="c:\Users\Administrator\Desktop\food5.png" alt="Lasal Cheese">
+</div>
+<div class="menu-item">
+<div class="item-details">
+<h4>LASEL CHEESE <span class="price">$18.00</span></h4>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. laboriosam tempore</p>
+</div>
+<img src="c:\Users\Administrator\Desktop\gallery2.jpeg" alt="Lasal Cheese">
+</div>
+<div class="menu-item">
+<div class="item-details">
+<h4>LASEL CHEESE <span class="price">$18.00</span></h4>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. laboriosam tempore</p>
+</div>
+<img src="c:\Users\Administrator\Desktop\offer1.png" alt="Lasal Cheese">
+</div>
+<div class="menu-item">
+<div class="item-details">
+<h4>LASEL CHEESE <span class="price">$18.00</span></h4>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. laboriosam tempore</p>
+</div>
+<img src="c:\Users\Administrator\Desktop\food3.png" alt="Lasal Cheese">
+</div>
+</div>
+
+<a href="#" class="explore-btn">EXPLORE FULL MENU</a>
+
+<div class="schedule-grid">
+<div class="meal-time">
+<span class="emoji">☕</span>
+<h5>Breakfast</h5>
+<p>8:00 am to 10:00 am</p>
+</div>
+<div class="meal-time">
+<span class="emoji">🍨</span>
+<h5>Dessert</h5>
+<p>All day</p>
+</div>
+<div class="meal-time">
+<span class="emoji">🍽️</span>
+<h5>Dinner</h5>
+<p>9:00 pm to 1:00 am</p>
+</div>
+<div class="meal-time">
+<span class="emoji">🍔</span>
+<h5>Lunch</h5>
+<p>4:00 pm to 7:00 pm</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gallery-section">
+<div class="container">
+<h2>Our Food Gallery</h2>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="c:\Users\Administrator\Desktop\food11.jpeg" alt="Food Dish 1"></div>
+<div class="gallery-item"><img src="c:\Users\Administrator\Desktop\gallery2 (1).jpeg" alt="Food Dish 2"></div>
+<div class="gallery-item logo-item">
+<div class="logo-text">
+<span class="emoji">🍴</span>FoodLovers
+</div>
+</div>
+<div class="gallery-item"><img src="c:\Users\Administrator\Desktop\gallery3.jpeg" alt="Food Dish 3"></div>
+<div class="gallery-item"><img src="c:\Users\Administrator\Desktop\gallery1.jpeg" alt="Food Dish 4"></div>
+<div class="gallery-item"><img src="c:\Users\Administrator\Desktop\food6.png" alt="Food Dish 5"></div>
+</div>
+</div>
+</section>
+
+<section class="contact-section">
+<div class="container contact-content">
+<div class="info-col">
+<h3>ADDRESS</h3>
+<p>Mansoura, Beside stadium, Egypt</p>
+<p>Phone: 123456789</p>
+<p>support@foodlover.com</p>
+
+<br>
+
+<h3>WORKING HOURS</h3>
+<p>9:00 am to 11:00 pm on Weekdays</p>
+<p>11:00 am to 1:00 am on Weekends</p>
+
+<br>
+
+<h3>FOLLOW US</h3>
+<div class="social-icons">
+<div class="o-icon" title="Facebook"></div>
+<div class="o-icon" title="Twitter"></div>
+<div class="o-icon" title="Instagram"></div>
+</div>
+</div>
+
+<div class="form-col">
+<form>
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email Address">
+<input type="text" placeholder="Subject">
+<textarea placeholder="Message"></textarea>
+<button type="submit" class="send-btn">SEND MESSAGE</button>
+</form>
+</div>
+</div>
+</section>
+
+<div class="footer-bar">
+<p>Copyright &copy; 2024 All rights reserved | designed by Student Name</p>
+</div>
+
+</body>
+</html>
